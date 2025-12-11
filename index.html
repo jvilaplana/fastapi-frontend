@@ -146,6 +146,7 @@
     </main>
 
     <script>
+        const API_BASE_URL = 'https://fastapi-render-example-bf5l.onrender.com';
         let token = localStorage.getItem('access_token');
 
         function log(msg, type = 'info') {
@@ -192,7 +193,7 @@
             formData.append('password', password);
 
             try {
-                const res = await fetch('/token', {
+                const res = await fetch(`${API_BASE_URL}/token`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: formData
@@ -221,7 +222,7 @@
             log(`> Registering user: ${username}...`);
 
             try {
-                const res = await fetch('/register', {
+                const res = await fetch(`${API_BASE_URL}/register`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username, password, email })
@@ -252,7 +253,7 @@
         async function fetchMe() {
             log('> GET /users/me ...');
             try {
-                const res = await fetch('/users/me', {
+                const res = await fetch(`${API_BASE_URL}/users/me`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -265,7 +266,7 @@
         async function fetchStatus() {
             log('> GET /system/status ...');
             try {
-                const res = await fetch('/system/status', {
+                const res = await fetch(`${API_BASE_URL}/system/status`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
